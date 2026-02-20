@@ -69,9 +69,10 @@ async function checkWord() {
     if (guessedWord === todayWord) {
       alert("🎉 Congratulations! You guessed the word!");
       disableAll();
+      location.reload();
       return;
     } else {
-      checkLetters(guessedWord, todayWord, currentRow, inputBoxes, COLS);
+      checkLetters(guessedWord);
     }
   } else {
     alert("Not a valid word! Try again.");
@@ -85,6 +86,7 @@ async function checkWord() {
   if (currentRow === ROWS) {
     alert("Game Over! Word was: " + todayWord);
     disableAll();
+    location.reload();
   } else {
     updateInputAccess();
     moveFocus();
